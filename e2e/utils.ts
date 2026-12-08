@@ -98,9 +98,7 @@ export const ignoreErrors: RegExp[] = [
   /^(Error during rendering: )?Error: Unauthorized(\\n|\s)+at requireSession/,
   /^(Error during rendering: )?Error: Not Found(\\n|\s)+at (Sync|Async)Page/,
   /^(Error during rendering: )?Error: Not Found(\\n|\s)+at info/,
-  /^(Error during rendering: )?Error: Not Found(\\n|\s)+at createCustomError/,
   /^(Error during rendering: )?Error: Redirect(\\n|\s)+at info/,
-  /^(Error during rendering: )?Error: Redirect(\\n|\s)+at createCustomError/,
   /^(Error during rendering: )?\[Error: An error occurred in the Server Components render\./,
   /^Error: pathname must start with basePath: \/favicon\.ico(\\n|\s)+at removeBase/,
 ];

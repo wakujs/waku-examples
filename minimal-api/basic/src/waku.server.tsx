@@ -16,6 +16,12 @@ export default adapter({
         },
       );
     }
+    if (input.type === 'http') {
+      return new Response('<h1>Custom Not Found Page</h1>', {
+        status: 404,
+        headers: { 'content-type': 'text/html' },
+      });
+    }
   },
   handleBuild: async ({
     rscPathToFileName,

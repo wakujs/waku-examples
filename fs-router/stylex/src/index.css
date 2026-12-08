@@ -1,0 +1,2 @@
+/* Vite drops an empty CSS file, and the StyleX plugin needs one to add its rules to. */
+@layer priority1, priority2;

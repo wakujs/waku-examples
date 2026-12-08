@@ -5,7 +5,10 @@ import AppWithoutSsr from './components/AppWithoutSsr';
 import InnerApp from './components/InnerApp';
 
 export default adapter({
-  handleRequest: async (input, { renderRsc, renderHtml }) => {
+  handleRequest: async (
+    input,
+    { renderRsc, renderHtml, renderHtmlFallback },
+  ) => {
     if (input.type === 'rsc') {
       const params = new URLSearchParams(
         input.rscPath || 'App=Waku&InnerApp=0',
@@ -33,7 +36,7 @@ export default adapter({
       );
     }
     if (input.type === 'http' && input.pathname === '/no-ssr') {
-      return 'fallback';
+      return renderHtmlFallback();
     }
   },
   handleBuild: async ({
