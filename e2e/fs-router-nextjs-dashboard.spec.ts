@@ -34,6 +34,10 @@ test.describe('fs-router/nextjs-dashboard', () => {
     expect(res.headers()['location']).toBe('/login?callbackUrl=%2Fdashboard');
     const rsc = await request.get(url('/RSC/R/dashboard/customers.txt'));
     expect(await rsc.text()).not.toContain('Evil Rabbit');
+    const withBody = await request.post(url('/RSC/R/dashboard/customers.txt'), {
+      data: '{}',
+    });
+    expect(withBody.status()).toBe(401);
   });
 
   test('sends a navigation to the login page once the session is gone', async ({

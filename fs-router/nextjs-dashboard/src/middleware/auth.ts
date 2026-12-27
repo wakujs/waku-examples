@@ -17,20 +17,22 @@ const auth = (): MiddlewareHandler => async (c, next) => {
   ) {
     const cookies = cookie.parseCookie(c.req.header('cookie') ?? '');
     const session = await verifySessionToken(cookies[SESSION_COOKIE_NAME]);
-    // Like next-auth, pass the requested route along as callbackUrl.
-    const callbackUrl = route.query
-      ? `${route.path}?${route.query}`
-      : route.path;
-    const location =
-      !session &&
-      formatRouterRequest(
+    if (!session) {
+      // Like next-auth, pass the requested route along as callbackUrl.
+      const callbackUrl = route.query
+        ? `${route.path}?${route.query}`
+        : route.path;
+      const location = formatRouterRequest(
         c.req.raw,
         '/login',
         new URLSearchParams({ callbackUrl }).toString(),
       );
-    if (location) {
-      // 303, so a form posted without JavaScript is not resent to /login
-      return c.redirect(location.pathname + location.search, 303);
+      if (location) {
+        // 303, so a form posted without JavaScript is not resent to /login
+        return c.redirect(location.pathname + location.search, 303);
+      }
+      // A route request with a body has no redirect in its shape.
+      return c.body(null, 401);
     }
   }
   await next();
